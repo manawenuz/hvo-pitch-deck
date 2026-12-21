@@ -1,22 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HVO — Partner & Investor Pitch Deck</title>
+  <title>HVO — Partner &amp; Investor Pitch Deck</title>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0f172a;
-      --surface-2: #162038;
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --green: #34d399;
-      --amber: #fbbf24;
-      --rose: #fb7185;
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-2: #f3ede3;
+      --border: rgba(28, 22, 19, 0.12);
+      --text: #1c1613;
+      --muted: #5c514a;
+      --accent: #1f7a4c;
+      --accent-soft: rgba(31, 122, 76, 0.11);
+      --accent-border: rgba(31, 122, 76, 0.38);
+      --code-bg: #1c1613;
+      --code-text: #f7f3ec;
+    }
+
+    [data-theme="dark"] {
+      --bg: #14100e;
+      --surface: #1e1815;
+      --surface-2: #27201c;
+      --border: rgba(247, 243, 236, 0.12);
+      --text: #f7f3ec;
+      --muted: #b8aba1;
+      --accent: #3fb97a;
+      --accent-soft: rgba(63, 185, 122, 0.14);
+      --accent-border: rgba(63, 185, 122, 0.42);
+      --code-bg: #0c0908;
+      --code-text: #f7f3ec;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,48 +42,46 @@
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .deck {
       position: relative;
       width: 100vw;
       height: 100vh;
-      background:
-        radial-gradient(900px 500px at 12% 10%, rgba(56, 189, 248, 0.12), transparent 60%),
-        radial-gradient(800px 500px at 88% 90%, rgba(129, 140, 248, 0.12), transparent 60%),
-        var(--bg);
+      background: var(--bg);
     }
 
     .slide {
       position: absolute;
       inset: 0;
-      padding: clamp(28px, 5vw, 72px) clamp(28px, 7vw, 110px) 88px;
+      padding: clamp(28px, 5vw, 72px) clamp(28px, 7vw, 112px) 88px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       opacity: 0;
-      transform: translateX(36px) scale(0.985);
+      transform: translateX(28px);
       pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
     .slide.active {
       opacity: 1;
-      transform: translateX(0) scale(1);
+      transform: translateX(0);
       pointer-events: auto;
     }
 
     .slide.prev {
       opacity: 0;
-      transform: translateX(-36px) scale(0.985);
+      transform: translateX(-28px);
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent);
@@ -77,44 +89,39 @@
     }
 
     .eyebrow .dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
     }
 
     h1 {
-      font-size: clamp(38px, 5.6vw, 74px);
-      line-height: 1.06;
+      font-size: clamp(38px, 5.4vw, 70px);
+      line-height: 1.07;
       letter-spacing: -0.03em;
       font-weight: 800;
       max-width: 18ch;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     h2 {
-      font-size: clamp(28px, 3.8vw, 50px);
-      line-height: 1.12;
+      font-size: clamp(28px, 3.7vw, 48px);
+      line-height: 1.13;
       letter-spacing: -0.025em;
-      font-weight: 750;
+      font-weight: 760;
       max-width: 24ch;
       margin-bottom: 16px;
     }
 
     .lead {
-      font-size: clamp(17px, 1.8vw, 23px);
+      font-size: clamp(17px, 1.75vw, 22px);
       line-height: 1.5;
       color: var(--muted);
-      max-width: 64ch;
-      margin-bottom: 34px;
+      max-width: 62ch;
+      margin-bottom: 32px;
     }
 
-    .gradient {
-      background: linear-gradient(120deg, var(--accent), var(--accent-2), #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .accent-text { color: var(--accent); }
 
     .grid-2 {
       display: grid;
@@ -131,26 +138,25 @@
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(22, 32, 56, 0.85), rgba(15, 23, 42, 0.85));
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 14px;
       padding: 24px;
-      backdrop-filter: blur(8px);
     }
 
     .card.highlight {
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 12px 40px rgba(56, 189, 248, 0.08);
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, var(--accent-soft), var(--surface) 60%);
     }
 
     .card h3 {
-      font-size: 19px;
-      font-weight: 700;
-      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: 720;
+      margin-bottom: 9px;
       color: var(--text);
     }
 
@@ -160,130 +166,108 @@
       color: var(--muted);
     }
 
-    .stat {
-      font-size: clamp(32px, 3.6vw, 48px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 8px;
-    }
-
-    .stat.sky { color: var(--accent); }
-    .stat.green { color: var(--green); }
-    .stat.amber { color: var(--amber); }
-    .stat.rose { color: var(--rose); }
-
-    .badge {
+    .tag {
       display: inline-block;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 6px;
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-weight: 650;
+      letter-spacing: 0.03em;
       margin-bottom: 12px;
-      background: rgba(56, 189, 248, 0.14);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .tag.green {
+      background: var(--accent-soft);
       color: var(--accent);
     }
 
-    .badge.green { background: rgba(52, 211, 153, 0.14); color: var(--green); }
-    .badge.purple { background: rgba(129, 140, 248, 0.16); color: #a5b4fc; }
-    .badge.amber { background: rgba(251, 191, 36, 0.14); color: var(--amber); }
-
-    .flow {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 8px;
-    }
-
-    .step {
-      position: relative;
-      background: var(--surface);
+    .code-card {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin-bottom: 20px;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
     }
+
+    .code-card .dim { color: #8c8178; }
+    .code-card .ok { color: #4ade80; }
 
     .step-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 14px;
-      background: rgba(56, 189, 248, 0.16);
+      font-size: 13px;
+      background: var(--accent-soft);
       color: var(--accent);
-      margin-bottom: 14px;
-    }
-
-    .step.gate {
-      border-color: rgba(52, 211, 153, 0.5);
-      background: linear-gradient(180deg, rgba(16, 48, 42, 0.6), rgba(15, 23, 42, 0.9));
-    }
-
-    .step.gate .step-num {
-      background: rgba(52, 211, 153, 0.2);
-      color: var(--green);
+      margin-bottom: 12px;
     }
 
     .pill-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 8px;
     }
 
     .pill {
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 14px;
       color: var(--text);
-      background: rgba(148, 163, 184, 0.1);
+      background: var(--surface);
       border: 1px solid var(--border);
     }
 
     .cta-box {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
-      padding: 16px 26px;
-      border-radius: 14px;
-      background: linear-gradient(120deg, var(--accent), var(--accent-2));
-      color: #06101f;
-      font-weight: 750;
-      font-size: 17px;
+      gap: 12px;
+      padding: 15px 24px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
       text-decoration: none;
-      margin-top: 10px;
-      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.25);
+      margin-top: 8px;
     }
 
     .cta-box:hover { filter: brightness(1.06); }
 
     .quote {
       border-left: 3px solid var(--accent);
-      padding-left: 20px;
-      font-size: clamp(18px, 2vw, 24px);
-      line-height: 1.45;
+      padding-left: 18px;
+      font-size: clamp(17px, 1.9vw, 22px);
+      line-height: 1.5;
       color: var(--text);
-      margin: 8px 0 28px;
+      margin: 6px 0 26px;
       max-width: 58ch;
     }
 
-    /* Bottom bar */
+    /* Bottom navigation chrome */
     .chrome {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 64px;
+      height: 62px;
       padding: 0 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-top: 1px solid var(--border);
-      background: rgba(7, 11, 20, 0.78);
-      backdrop-filter: blur(10px);
+      background: var(--bg);
       z-index: 20;
     }
 
@@ -291,30 +275,35 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 750;
-      letter-spacing: 0.04em;
+      font-weight: 800;
+      letter-spacing: 0.06em;
       font-size: 14px;
     }
 
     .brand-mark {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 12px;
+      letter-spacing: 0.08em;
     }
 
     .controls {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .nav-btn {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 14px;
+      border-radius: 8px;
+      padding: 7px 13px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -327,29 +316,27 @@
       font-size: 13px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
-      min-width: 54px;
+      min-width: 50px;
       text-align: center;
     }
 
     .progress {
       position: fixed;
       left: 0;
-      bottom: 64px;
+      bottom: 62px;
       height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.3s ease;
+      background: var(--accent);
+      transition: width 0.25s ease;
       z-index: 21;
     }
 
     @media (max-width: 900px) {
-      .grid-4, .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3 { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
-      .slide { overflow-y: auto; justify-content: flex-start; padding-top: 36px; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .slide { overflow-y: auto; justify-content: flex-start; padding-top: 32px; }
     }
 
     @media print {
-      html, body { overflow: visible; height: auto; background: #070b14; }
+      html, body { overflow: visible; height: auto; }
       .chrome, .progress { display: none; }
       .slide {
         position: static;
@@ -364,192 +351,201 @@
 <body>
   <main class="deck" id="deck">
 
-    <!-- Slide 1: Cover -->
+    <!-- Slide 1: Hero -->
     <section class="slide active">
       <div class="eyebrow"><span class="dot"></span> Partner &amp; Investor Overview</div>
-      <h1><span class="gradient">HVO</span><br/>Autopilot for Running Software in the AI Era.</h1>
+      <h1>Push.<br/><span class="accent-text">That's the whole deploy.</span></h1>
       <p class="lead">
-        From code to live customers — built, secured, monitored, and operated by your team and your AI agents, with humans always in control.
+        Connect a Git repository and HVO builds, secures, deploys, and watches every application — operable by your team and your own AI agents, with people approving what matters.
       </p>
       <div class="pill-row">
-        <span class="pill">Zero DevOps Plumbing</span>
-        <span class="pill">Built-In Security &amp; Observability</span>
-        <span class="pill">AI-Agent Native with Human Approvals</span>
-        <span class="pill">Cloud &amp; Private-Network Ready</span>
+        <span class="pill">No Dockerfile required</span>
+        <span class="pill">Preview per pull request</span>
+        <span class="pill">Databases &amp; backups declared in one line</span>
+        <span class="pill">Logs, traces, replays &amp; security included</span>
       </div>
     </section>
 
-    <!-- Slide 2: The Market Shift -->
-    <section class="slide">
-      <div class="eyebrow"><span class="dot"></span> Why Now</div>
-      <h2>AI made writing code 10× faster.<br/><span class="gradient">Running it is now the bottleneck.</span></h2>
-      <p class="lead">
-        Coding assistants turned weeks of software development into hours — yet launching, securing, and operating that software safely still requires a dedicated operations team.
-      </p>
-      <div class="grid-2">
-        <div class="card">
-          <div class="badge amber">Yesterday's Bottleneck</div>
-          <h3>Writing Software</h3>
-          <p>Solved by modern AI coding tools. Small teams now produce enterprise-scale codebases at unprecedented speed.</p>
-        </div>
-        <div class="card highlight">
-          <div class="badge">Today's Bottleneck</div>
-          <h3>Shipping, Securing &amp; Operating It</h3>
-          <p>Companies still stitch together 6+ tools, hire scarce infrastructure engineers, and hesitate to let AI touch live customer systems.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 3: The Problem -->
+    <!-- Slide 2: The Problem -->
     <section class="slide">
       <div class="eyebrow"><span class="dot"></span> The Problem</div>
-      <h2>Software teams lose nearly half their momentum to plumbing.</h2>
-      <p class="lead">Every growing company pays a hidden tax just to keep applications online, secure, and compliant.</p>
+      <h2>Deploys shouldn't need a platform team.</h2>
+      <p class="lead">
+        Getting software from a repository to live customers usually means wiring together separate build pipelines, hosting, databases, certificates, security scanners, monitoring, and audit logs.
+      </p>
       <div class="grid-3">
         <div class="card">
-          <div class="stat rose">30–50%</div>
-          <h3>Engineering Time Lost</h3>
-          <p>Product engineers spend half their week managing servers, databases, certificates, and broken release pipelines instead of shipping features.</p>
+          <div class="tag">Fragmented plumbing</div>
+          <h3>Every team re-builds the same wiring</h3>
+          <p>Product engineers spend their week maintaining deployment scripts and stitching separate dashboards instead of shipping software.</p>
         </div>
         <div class="card">
-          <div class="stat amber">6+ Tools</div>
-          <h3>Fragmented Stack</h3>
-          <p>Separate vendors for builds, hosting, databases, security scanning, logs, error tracking, and audit trails — none speaking the same language.</p>
+          <div class="tag">Slow, blind incidents</div>
+          <h3>Errors, logs, and releases live apart</h3>
+          <p>When a release breaks for a customer, teams jump between four different tools just to find which change caused it and roll back.</p>
         </div>
         <div class="card">
-          <div class="stat sky">Zero Trust</div>
-          <h3>AI Can't Touch Production</h3>
-          <p>Teams want AI agents to diagnose outages and ship fixes, but giving autonomous agents raw access to live customer systems is too risky.</p>
+          <div class="tag">AI without guardrails</div>
+          <h3>Agents can write code, not run it safely</h3>
+          <p>Teams want their coding assistants to diagnose failures and propose fixes, but need clear permissions, approvals, and an audit trail.</p>
         </div>
       </div>
     </section>
 
-    <!-- Slide 4: The Solution -->
+    <!-- Slide 3: Push to Live + Previews (Scenarios 1 & 2) -->
     <section class="slide">
-      <div class="eyebrow"><span class="dot"></span> The Solution</div>
-      <h2>Connect your code. <span class="gradient">HVO runs everything else.</span></h2>
-      <p class="lead">One unified platform replaces the entire operational layer — from the first code change to live customer monitoring.</p>
+      <div class="eyebrow"><span class="dot"></span> Ship Without the Plumbing</div>
+      <h2>From <span class="accent-text">git push</span> to a live URL — with a preview for every pull request.</h2>
+      <p class="lead">
+        Connect a repository from GitHub, GitLab, or any Git host. HVO detects the runtime, builds the app, and manages every environment automatically.
+      </p>
+      <div class="code-card">
+        <span class="dim">$</span> git push<br/>
+        <span class="ok">✓</span> Commit found &nbsp;→&nbsp; <span class="ok">✓</span> Build image &nbsp;→&nbsp; <span class="ok">✓</span> Deploy to prod &nbsp;→&nbsp; <span class="ok">✓</span> Live &nbsp;<span class="dim">(*.nalyx.dev)</span>
+      </div>
       <div class="grid-3">
         <div class="card">
-          <div class="badge">01 · Connect</div>
-          <h3>Link Any Repository</h3>
-          <p>Works with GitHub, GitLab, or private corporate code servers inside a company's own network — no complex setup required.</p>
-        </div>
-        <div class="card">
-          <div class="badge purple">02 · Push</div>
-          <h3>Build, Scan &amp; Preview</h3>
-          <p>Every change is automatically built, security-scanned, and given a live preview link for testing before it ever reaches customers.</p>
+          <h3>No Dockerfile needed</h3>
+          <p>Go, Node.js, Python, Ruby, PHP, Java, .NET, and static sites build automatically — and your own Dockerfile works whenever you have one.</p>
         </div>
         <div class="card highlight">
-          <div class="badge green">03 · Run</div>
-          <h3>Launch &amp; Operate Together</h3>
-          <p>Safe production rollouts with automatic rollback, built-in databases, live health maps, and AI agents ready to help operate 24/7.</p>
+          <h3>Reviewers see the running change</h3>
+          <p>Every pull request gets its own live preview link so teammates review the real application, not just a code diff.</p>
+        </div>
+        <div class="card">
+          <h3>Safe releases &amp; rollback</h3>
+          <p>Optional pre-production approval, automatic rollback if a release degrades, and one-click rollback at any time.</p>
         </div>
       </div>
     </section>
 
-    <!-- Slide 5: Four Pillars -->
+    <!-- Slide 4: Databases in One Line (Scenario 3) -->
     <section class="slide">
-      <div class="eyebrow"><span class="dot"></span> Product Pillars</div>
-      <h2>Four capabilities, one unified system.</h2>
-      <p class="lead">Everything a modern software business needs to operate reliably — included out of the box.</p>
+      <div class="eyebrow"><span class="dot"></span> Infrastructure Declared</div>
+      <h2>Databases, cache, and storage <span class="accent-text">in one line.</span></h2>
+      <p class="lead">
+        Teams declare what an application needs in a short file next to their code. HVO provisions it, wires the connection details, and manages backups.
+      </p>
+      <div class="code-card">
+        <span class="dim"># hvo.yaml</span><br/>
+        needs: { postgres: {}, redis: {}, bucket: {} }
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="tag green">Database</div>
+          <h3>Managed PostgreSQL</h3>
+          <p>Provisioned automatically with credentials wired in and scheduled backups listed right under the Data tab.</p>
+        </div>
+        <div class="card">
+          <div class="tag green">Cache &amp; Queues</div>
+          <h3>Redis &amp; Message Queues</h3>
+          <p>Dedicated, isolated cache and queue services ready on deploy without manual provisioning or tickets.</p>
+        </div>
+        <div class="card">
+          <div class="tag green">Storage</div>
+          <h3>Object Storage &amp; Custom Domains</h3>
+          <p>Isolated storage buckets and automatic HTTPS for your own domains — declared once, managed continuously.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: From Error to the Exact Moment (Scenario 4) -->
+    <section class="slide">
+      <div class="eyebrow"><span class="dot"></span> Unified Observability</div>
+      <h2>From an error <span class="accent-text">to the exact moment</span> — and back to healthy in one click.</h2>
+      <p class="lead">
+        Logs, traces, grouped errors, and real-user session replays are connected to each other and to the exact release that shipped them.
+      </p>
       <div class="grid-4">
         <div class="card">
-          <div class="badge">Ship</div>
-          <h3>Effortless Releases</h3>
-          <p>Automatic builds, test previews, databases with tested backups, custom domains, and instant rollback if anything degrades.</p>
-        </div>
-        <div class="card">
-          <div class="badge purple">Observe</div>
-          <h3>Live System Map</h3>
-          <p>See every app, database, and connection in real time — with grouped errors and real-user performance tied directly to each release.</p>
-        </div>
-        <div class="card">
-          <div class="badge amber">Secure</div>
-          <h3>Risk-First Security</h3>
-          <p>Secrets encrypted before leaving the laptop, isolated company environments, and scans ranked by real-world attacker risk — not alert noise.</p>
-        </div>
-        <div class="card highlight">
-          <div class="badge green">Agents</div>
-          <h3>Governed AI Ops</h3>
-          <p>Your team's AI agents read the same live system view you do, propose fixes and rollbacks, and wait for human sign-off.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 6: Unfair Differentiator -->
-    <section class="slide">
-      <div class="eyebrow"><span class="dot"></span> Our Differentiator</div>
-      <h2>AI agents operate it.<br/><span class="gradient">Your team approves.</span></h2>
-      <p class="lead">
-        HVO is built from day one for human-and-AI collaboration — giving companies the speed of autonomous operations with enterprise-grade control.
-      </p>
-      <div class="flow">
-        <div class="step">
           <div class="step-num">1</div>
-          <h3>Full Context</h3>
-          <p>AI agents read live health, errors, security findings, and release history through one governed interface.</p>
+          <h3>Insights</h3>
+          <p>Grouped errors surface immediately alongside live request volume, failure rate, and response times.</p>
         </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>Safe Action</h3>
-          <p>Agents can run tests, spin up isolated previews, and draft code fixes — never touching live customers directly.</p>
-        </div>
-        <div class="step gate">
-          <div class="step-num">3</div>
-          <h3>Human Approval</h3>
-          <p>Every production release, rollback, or change becomes a clear proposal that a teammate approves with one click.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <h3>Full Audit Trail</h3>
-          <p>Every action — by a person or an AI agent — is recorded with who acted, what changed, and the exact outcome.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 7: Positioning & Business Model -->
-    <section class="slide">
-      <div class="eyebrow"><span class="dot"></span> Business Model &amp; Positioning</div>
-      <h2>Start free. <span class="gradient">Expand as teams and AI usage grow.</span></h2>
-      <p class="lead">Simple enough for a 3-person startup on day one; isolated, auditable, and private-network ready as companies scale.</p>
-      <div class="grid-2">
         <div class="card">
-          <div class="badge purple">Market Sweet Spot</div>
-          <h3>Why We Win</h3>
-          <p>
-            <strong>Raw Cloud (AWS/GCP):</strong> Powerful, but demands a $500k+/yr DevOps team.<br/><br/>
-            <strong>Simple Hosting (Vercel/Render):</strong> Easy to start, but lacks full-stack observability, private-network agents, and governed AI operations.<br/><br/>
-            <strong>HVO:</strong> One-click simplicity paired with enterprise isolation and AI-native governance.
-          </p>
+          <div class="step-num">2</div>
+          <h3>Evidence</h3>
+          <p>One click opens the failing request's exact trace timeline and its matching log lines.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Session Replay</h3>
+          <p>Jump straight to the user's replay at that moment to see the exact click that triggered the issue.</p>
         </div>
         <div class="card highlight">
-          <div class="badge green">Revenue Engine</div>
-          <h3>Product-Led + Usage Expansion</h3>
+          <div class="step-num">4</div>
+          <h3>Release Rollback</h3>
+          <p>See which release introduced the error and roll back to the last healthy version in one click.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Security & Audit Trail (Scenarios 6 & 8) -->
+    <section class="slide">
+      <div class="eyebrow"><span class="dot"></span> Security &amp; Governance</div>
+      <h2>Fix what matters first. <span class="accent-text">Know who changed what.</span></h2>
+      <p class="lead">
+        Built-in security scanning, client-side secret encryption, company isolation, and a complete audit trail — with zero extra setup.
+      </p>
+      <div class="grid-3">
+        <div class="card highlight">
+          <div class="tag green">Risk-ranked</div>
+          <h3>Fix first, not everything</h3>
+          <p>Every build is scanned and ranked by what attackers actually target — highlighting the single upgrade that clears the most risk.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Zero-trust secrets</div>
+          <h3>Sealed on your machine</h3>
+          <p>Secrets are encrypted before they leave a developer's laptop, and each company and project runs in its own isolated boundary.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Audit trail</div>
+          <h3>Every change, who and why</h3>
+          <p>Activity records every deploy, approval, and rollback — showing who acted, from where, and with which role.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Built for Your AI Agents + Private Networks (Scenarios 5 & 7) -->
+    <section class="slide">
+      <div class="eyebrow"><span class="dot"></span> AI-Ready &amp; Enterprise-Ready</div>
+      <h2>Your AI agent can run it too.<br/><span class="accent-text">Your team approves.</span></h2>
+      <p class="lead">
+        Every part of HVO is accessible to a team's own AI coding assistants over MCP, REST, and CLI — with the exact same permissions and audit trail as a person.
+      </p>
+      <div class="grid-2">
+        <div class="card highlight">
+          <div class="tag green">Governed AI operations</div>
+          <h3>Inspect, diagnose, and propose</h3>
           <p>
-            <strong>1. Free Self-Serve Wedge:</strong> Teams launch real apps in minutes with zero sales friction.<br/><br/>
-            <strong>2. Tiered Plans (Starter → Team → Business):</strong> Unlock more projects, higher capacity, compliance audit trails, and private corporate-network agents.<br/><br/>
-            <strong>3. Usage-Based Upside:</strong> Compute, storage, and build volume scale per unit as customer workloads grow.
+            Connect your existing coding assistant with a scoped API key. Ask <em>"why is checkout failing?"</em> — it reads insights and evidence, identifies the cause, and <strong>proposes a rollback or draft pull request</strong>. Nothing touches production until a teammate approves it in Activity.
+          </p>
+        </div>
+        <div class="card">
+          <div class="tag">Private corporate networks</div>
+          <h3>Private code stays private</h3>
+          <p>
+            For organizations whose code and package registries never touch the public internet, a small outbound agent dials out from inside their network — HVO builds from internal repositories without opening any inbound network access.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Slide 8: Live Demo & Call to Action -->
+    <!-- Slide 8: Live Demo CTA -->
     <section class="slide">
       <div class="eyebrow"><span class="dot"></span> See It Live</div>
-      <h2>Don't take our word for it.<br/><span class="gradient">Experience HVO in 30 seconds.</span></h2>
+      <h2>Push to deploy:<br/><span class="accent-text">portal.nalyx.dev</span></h2>
       <blockquote class="quote">
-        Open our live demo company to explore real running apps, a live system map, prioritized security findings, and AI-ready operations — no setup required.
+        Sign in free with GitHub, GitLab, or Google and open the read-only ACME Coffee demo company: live storefront, API, reports, system map, security tab, and Activity trail.
       </blockquote>
       <div>
         <a class="cta-box" href="https://portal.nalyx.dev" target="_blank" rel="noopener">
-          Open Live HVO Demo →
+          Open portal.nalyx.dev →
         </a>
       </div>
-      <div class="pill-row" style="margin-top: 28px;">
-        <span class="pill">Live Demo: portal.nalyx.dev</span>
-        <span class="pill">This deck itself is hosted live on HVO</span>
+      <div class="pill-row" style="margin-top: 26px;">
+        <span class="pill">Live demo: ACME Coffee (read-only)</span>
+        <span class="pill">This deck was deployed on HVO via git push</span>
       </div>
     </section>
 
@@ -558,10 +554,11 @@
   <div class="progress" id="progress"></div>
   <footer class="chrome">
     <div class="brand">
-      <span class="brand-mark"></span>
-      <span>HVO · Partner &amp; Investor Deck</span>
+      <span class="brand-mark">HVO</span>
+      <span>Partner &amp; Investor Deck</span>
     </div>
     <div class="controls">
+      <button class="nav-btn" id="themeBtn" aria-label="Toggle light or dark theme">Dark</button>
       <button class="nav-btn" id="prevBtn" aria-label="Previous slide">← Prev</button>
       <span class="counter" id="counter">1 / 8</span>
       <button class="nav-btn" id="nextBtn" aria-label="Next slide">Next →</button>
@@ -574,6 +571,7 @@
     const progress = document.getElementById('progress');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
+    const themeBtn = document.getElementById('themeBtn');
     let idx = 0;
 
     function render(n) {
@@ -588,6 +586,13 @@
       nextBtn.disabled = idx === slides.length - 1;
       history.replaceState(null, '', `#${idx + 1}`);
     }
+
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      themeBtn.textContent = next === 'light' ? 'Dark' : 'Light';
+    });
 
     prevBtn.addEventListener('click', () => render(idx - 1));
     nextBtn.addEventListener('click', () => render(idx + 1));
