@@ -1,0 +1,6 @@
+name: hvo-pitch
+type: web
+port: 8080
+health: /
+size: small
+expose: {}
